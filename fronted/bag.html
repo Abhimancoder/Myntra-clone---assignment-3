@@ -3,31 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bag - Myntra Clone</title>
+  <title>Shopping Bag - Myntra</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <nav class="navbar">
-    <a href="index.html" class="logo-link"><h1 class="logo">MYNTRA</h1></a>
-    <div class="icons">
-      <a href="wishlist.html">Wishlist</a>
-      &nbsp;|&nbsp;
-      <a href="orders.html">Orders</a>
-      &nbsp;|&nbsp;
-      <a href="bag.html">Bag (<span id="bag-count">0</span>)</a>
-      &nbsp;|&nbsp;
-      <a href="login.html" id="auth-link">Login</a>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm border-bottom bg-white">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand brand-logo d-flex align-items-center" href="index.html">
+        <i class="bi bi-bag-heart-fill me-2 fs-3"></i>MYNTRA
+      </a>
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <span class="text-uppercase small fw-bold text-muted d-none d-md-inline"><i class="bi bi-shield-check text-success me-1"></i> 100% SECURE CHECKOUT</span>
+        <a href="index.html" class="btn btn-outline-dark btn-sm fw-bold"><i class="bi bi-arrow-left me-1"></i> Back to Shop</a>
+      </div>
     </div>
   </nav>
 
-  <h2 class="section-title">Shopping Bag</h2>
-  <div id="bag-items" class="bag"></div>
-  <h2 id="bag-total" class="bag-total"></h2>
-  <div class="order-row"><button id="order-btn" class="btn">PLACE ORDER</button></div>
-<script src="config.js"></script>
+  <!-- Bag Container -->
+  <main class="container py-4">
+    <div class="row g-4" id="bagMainRow">
+      <!-- Left: Cart Items -->
+      <div class="col-lg-8" id="bagItemsColumn">
+        <!-- Rendered by JS -->
+      </div>
 
-  <script src="cart.js"></script>
-  <script src="auth.js"></script>
-  <script src="bag.js"></script>
+      <!-- Right: Price Details -->
+      <div class="col-lg-4" id="priceDetailsColumn">
+        <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 80px;">
+          <h6 class="fw-bold mb-3 text-uppercase text-muted">Coupons & Offers</h6>
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Apply Coupon" value="MYNTRA500" readonly />
+            <button class="btn btn-outline-danger fw-bold" onclick="alert('Coupon Applied: Rs. 500 Discount!')">APPLIED</button>
+          </div>
+
+          <hr class="my-2 text-muted" />
+
+          <h6 class="fw-bold my-3 text-uppercase text-dark">PRICE DETAILS (<span id="summaryItemCount">0</span> Items)</h6>
+          
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Total MRP</span>
+            <span id="summaryTotalMRP">Rs. 0</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2 text-success">
+            <span>Discount on MRP</span>
+            <span id="summaryDiscount">- Rs. 0</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2 text-success">
+            <span>Coupon Discount</span>
+            <span>- Rs. 500</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Convenience Fee</span>
+            <span class="text-success fw-bold">FREE</span>
+          </div>
+
+          <hr class="my-3 text-muted" />
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold mb-0">Total Amount</h5>
+            <h4 class="fw-bold mb-0 text-danger" id="summaryFinalTotal">Rs. 0</h4>
+          </div>
+
+          <button class="btn btn-danger btn-lg w-100 fw-bold text-uppercase py-3 shadow" id="placeOrderBtn" style="background-color: var(--myntra-pink); border-color: var(--myntra-pink);">
+            PLACE ORDER
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Success Modal -->
+  <div class="modal fade" id="orderSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow text-center p-4">
+        <div class="mb-3">
+          <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+        </div>
+        <h4 class="fw-bold mb-2">Order Successfully Placed!</h4>
+        <p class="text-muted mb-4">Thank you for shopping with Myntra. Your order has been confirmed and is being packed.</p>
+        <div class="card bg-light border-0 p-3 mb-4 text-start small">
+          <div class="d-flex justify-content-between mb-1">
+            <strong>Order ID:</strong> <span id="modalOrderId">#MYN-2026-8941</span>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <strong>Estimated Delivery:</strong> <span>Within 2 Business Days</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <strong>Payment Mode:</strong> <span>Pay On Delivery (Verified)</span>
+          </div>
+        </div>
+        <a href="index.html" class="btn btn-dark fw-bold text-uppercase w-100 py-2">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function renderBagPage() {
+      const bag = getBag();
+      const itemsCol = document.getElementById("bagItemsColumn");
+      const priceCol = document.getElementById("priceDetailsColumn");
+
+      if (bag.length === 0) {
+        itemsCol.innerHTML = `
+          <div class="card border-0 shadow-sm text-center py-5">
+            <i class="bi bi-bag-x text-muted display-3 mb-3"></i>
+            <h4 class="fw-bold">Hey, your bag feels light!</h4>
+            <p class="text-muted">There is nothing in your bag. Let's add some items.</p>
+            <div>
+              <a href="index.html" class="btn btn-danger fw-bold px-4 py-2 text-uppercase" style="background-color: var(--myntra-pink); border-color: var(--myntra-pink);">
+                Explore Products
+              </a>
+            </div>
+          </div>
+        `;
+        if (priceCol) priceCol.style.display = "none";
+        return;
+      }
+
+      if (priceCol) priceCol.style.display = "block";
+
+      let totalMRP = 0;
+      let totalSelling = 0;
+      let totalQty = 0;
+
+      itemsCol.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">ITEMS IN BAG (${bag.length})</h5>
+          <button class="btn btn-outline-danger btn-sm" onclick="clearBag()">Clear Bag</button>
+        </div>
+        ${bag
+          .map((item) => {
+            const itemMRP = (item.originalPrice || item.price * 1.6) * item.qty;
+            const itemSell = item.price * item.qty;
+            totalMRP += itemMRP;
+            totalSelling += itemSell;
+            totalQty += item.qty;
+
+            return `
+              <div class="card border-0 shadow-sm p-3 mb-3">
+                <div class="d-flex gap-3">
+                  <img src="${item.image}" alt="${item.name}" style="width: 90px; height: 120px; object-fit: cover; border-radius: 4px;" />
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start">
+                      <div>
+                        <h6 class="fw-bold mb-1">${item.brand}</h6>
+                        <p class="text-muted small mb-1">${item.name}</p>
+                      </div>
+                      <button class="btn btn-link text-muted p-0" onclick="removeBagItem('${item.key}')" title="Remove">
+                        <i class="bi bi-x-lg"></i>
+                      </button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 my-2">
+                      <span class="badge bg-secondary">Size: ${item.size}</span>
+                      <div class="btn-group btn-group-sm" role="group">
+                        <button class="btn btn-outline-secondary" onclick="alterQty('${item.key}', -1)">-</button>
+                        <button class="btn btn-outline-secondary fw-bold disabled text-dark" style="width: 36px;">${item.qty}</button>
+                        <button class="btn btn-outline-secondary" onclick="alterQty('${item.key}', 1)">+</button>
+                      </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 mt-2">
+                      <span class="fw-bold text-dark fs-6">Rs. ${itemSell}</span>
+                      <span class="text-muted text-decoration-line-through small">Rs. ${itemMRP}</span>
+                      <span class="text-success small fw-bold">14-Day Return Available</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("")}
+      `;
+
+      // Update Summary Card
+      const discount = Math.max(0, totalMRP - totalSelling);
+      const coupon = 500;
+      const finalBill = Math.max(0, totalSelling - coupon);
+
+      document.getElementById("summaryItemCount").textContent = totalQty;
+      document.getElementById("summaryTotalMRP").textContent = `Rs. ${Math.round(totalMRP)}`;
+      document.getElementById("summaryDiscount").textContent = `- Rs. ${Math.round(discount)}`;
+      document.getElementById("summaryFinalTotal").textContent = `Rs. ${Math.round(finalBill)}`;
+    }
+
+    function alterQty(key, delta) {
+      let bag = getBag();
+      const item = bag.find((i) => i.key === key);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        bag = bag.filter((i) => i.key !== key);
+      }
+      saveBag(bag);
+      renderBagPage();
+    }
+
+    function removeBagItem(key) {
+      let bag = getBag().filter((i) => i.key !== key);
+      saveBag(bag);
+      renderBagPage();
+    }
+
+    function clearBag() {
+      if (confirm("Are you sure you want to empty your shopping bag?")) {
+        saveBag([]);
+        renderBagPage();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateBadges();
+      renderBagPage();
+
+      document.getElementById("placeOrderBtn").addEventListener("click", () => {
+        const modal = new bootstrap.Modal(document.getElementById("orderSuccessModal"));
+        document.getElementById("modalOrderId").textContent = "#MYN-" + Math.floor(100000 + Math.random() * 900000);
+        modal.show();
+        saveBag([]);
+        setTimeout(() => {
+          renderBagPage();
+        }, 1500);
+      });
+    });
+  </script>
 </body>
 </html>

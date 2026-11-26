@@ -1,430 +1,342 @@
-* {
+/* ==========================================================================
+   MYNTRA CLONE - CUSTOM BOOTSTRAP 5 STYLES
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap');
+
+:root {
+  --myntra-pink: #ff3f6c;
+  --myntra-pink-hover: #e0325b;
+  --myntra-dark: #282c3f;
+  --myntra-grey: #535766;
+  --myntra-light-grey: #f5f5f6;
+  --myntra-border: #eaeaec;
+}
+
+body {
+  font-family: 'Assistant', sans-serif;
+  color: var(--myntra-dark);
+  background-color: #fafbfc;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
 }
 
+/* Navbar Custom Styling */
 .navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 30px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 12px 24px;
+  background: #ffffff;
+  z-index: 1030;
 }
 
-.logo {
-  color: #ff3f6c;
-}
-
-.menu {
-  display: flex;
-  gap: 20px;
-  list-style: none;
-  font-weight: bold;
-}
-
-.search {
-  width: 300px;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  background: #f5f5f6;
-}
-
-.banner {
-  background: linear-gradient(90deg, #ff3f6c, #ff905a);
-  color: white;
-  text-align: center;
-  padding: 60px 20px;
-}
-
-.banner h2 {
-  font-size: 36px;
-}
-
-.section-title {
-  margin: 30px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
-  padding: 0 30px 40px;
-}
-
-.card {
-  border: 1px solid #eee;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.card-img {
-  height: 220px;
-  background: #e9e9ee;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #888;
-}
-
-.card-info {
-  padding: 12px;
-}
-
-.brand {
-  font-weight: bold;
-}
-
-.name {
-  color: #666;
-  margin: 4px 0;
-}
-
-.price {
-  font-weight: bold;
-}.menu li {
-  cursor: pointer;
-}
-
-.menu li:hover {
-  color: #ff3f6c;
-}
-
-.card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}.card-link,
-.logo-link,
-.icons a {
+.brand-logo {
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--myntra-pink) !important;
   text-decoration: none;
-  color: inherit;
 }
 
-.icons a {
-  font-weight: bold;
+.nav-link-custom {
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.3px;
+  color: var(--myntra-dark) !important;
+  padding: 8px 14px !important;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
 }
 
-.detail {
-  display: flex;
-  gap: 40px;
-  padding: 40px 30px;
-  flex-wrap: wrap;
+.nav-link-custom:hover {
+  color: var(--myntra-pink) !important;
+  border-bottom: 3px solid var(--myntra-pink);
 }
 
-.detail-img {
-  width: 350px;
-  max-width: 100%;
-  border-radius: 6px;
+.search-container {
+  max-width: 450px;
+  width: 100%;
 }
 
-.detail-info h2 {
-  margin-bottom: 8px;
-}
-
-.detail-price {
-  font-size: 24px;
-  font-weight: bold;
-  margin: 12px 0;
-}
-
-.btn {
-  margin-top: 20px;
-  padding: 14px 40px;
-  background: #ff3f6c;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.bag {
-  padding: 0 30px;
-}
-
-.bag-item {
-  display: flex;
-  gap: 20px;
-  border: 1px solid #eee;
-  border-radius: 6px;
-  padding: 15px;
-  margin-bottom: 15px;
-}
-
-.bag-item img {
-  width: 100px;
-  height: 130px;
-  object-fit: cover;
+.search-input {
+  background-color: #f5f5f6;
+  border: 1px solid transparent;
+  font-size: 0.85rem;
   border-radius: 4px;
 }
 
-.qty-btn {
-  width: 30px;
-  height: 30px;
-  cursor: pointer;
+.search-input:focus {
+  background-color: #ffffff;
+  border-color: #d4d5d9;
+  box-shadow: none;
 }
 
-.qty {
-  margin: 0 10px;
-  font-weight: bold;
-}
-
-.remove-btn {
-  margin-left: 20px;
-  color: #ff3f6c;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.bag-total {
-  padding: 20px 30px 40px;
-}.auth-box {
-  max-width: 380px;
-  margin: 50px auto;
-  padding: 30px;
-  border: 1px solid #eee;
-  border-radius: 6px;
+.nav-action-btn {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--myntra-dark);
+  text-decoration: none;
+  padding: 4px 10px;
+  position: relative;
+  transition: color 0.2s ease;
 }
 
-.auth-box input {
-  padding: 12px;
-  border: 1px solid #ddd;
+.nav-action-btn i {
+  font-size: 1.25rem;
+  margin-bottom: 2px;
+}
+
+.nav-action-btn:hover {
+  color: var(--myntra-pink);
+}
+
+.badge-myntra {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  background-color: var(--myntra-pink);
+  color: #fff;
+  font-size: 0.65rem;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+
+/* Category Filter Pills */
+.filter-btn {
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 18px;
+  border: 1px solid #d4d5d9;
+  color: var(--myntra-grey);
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--myntra-dark);
+  color: #ffffff;
+  border-color: var(--myntra-dark);
+}
+
+/* Product Card Styling */
+.product-card {
+  border: 1px solid transparent;
   border-radius: 4px;
-}
-
-.auth-box a {
-  color: #ff3f6c;
-  font-weight: bold;
-}
-
-.auth-message {
-  color: #ff3f6c;
-  min-height: 20px;
-}.order-row {
-  padding: 0 30px 40px;
-}
-
-.order-box {
-  border: 1px solid #eee;
-  border-radius: 6px;
-  padding: 15px;
-  margin-bottom: 20px;
-}
-
-.order-date {
-  color: #666;
-  margin-bottom: 12px;
-}
-
-.order-total {
-  font-weight: bold;
-  font-size: 18px;
-  margin-top: 8px;
-}.card-img {
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.25s ease-in-out;
   position: relative;
 }
 
-.heart {
+.product-card:hover {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+  border-color: #e2e8f0;
+}
+
+.product-img-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 133.33%; /* 3:4 aspect ratio */
+  overflow: hidden;
+  background-color: #f1f3f6;
+}
+
+.product-img-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.rating-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.wishlist-btn {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.9);
   border: none;
   border-radius: 50%;
-  background: white;
-  font-size: 20px;
-  cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-}
-
-.heart.active {
-  color: #ff3f6c;
-}
-
-.card {
-  transition: box-shadow 0.2s;
-}
-
-.card:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-}
-
-.wish-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 12px 12px;
-}
-
-.btn-small {
-  padding: 8px 14px;
-  background: #ff3f6c;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-weight: bold;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--myntra-grey);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
-}/* ---------- Step 12: polish ---------- */
-
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: white;
+  transition: all 0.2s ease;
+  z-index: 2;
 }
 
-.card-img {
-  height: 280px;
+.wishlist-btn:hover, .wishlist-btn.active {
+  color: var(--myntra-pink);
+  background: #ffffff;
 }
 
-.card {
-  height: 100%;
+.card-details {
+  padding: 12px 14px;
 }
 
-.old-price {
-  margin-left: 8px;
-  color: #999;
-  font-weight: normal;
-  text-decoration: line-through;
-  font-size: 14px;
+.brand-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--myntra-dark);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.off {
-  margin-left: 6px;
-  color: #ff905a;
-  font-weight: bold;
-  font-size: 14px;
+.product-title {
+  font-size: 0.82rem;
+  color: var(--myntra-grey);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.tax-note {
-  color: #26a541;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.btn-outline {
-  margin-left: 12px;
-  background: white;
-  color: #333;
-  border: 1px solid #ccc;
-}
-
-.btn-outline:hover {
-  border-color: #333;
-}
-
-.section-title {
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 18px;
-}
-
-/* ---------- Mobile ---------- */
-
-@media (max-width: 768px) {
-  .navbar {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 12px 15px;
-  }
-
-  .menu {
-    order: 3;
-    width: 100%;
-    justify-content: space-around;
-    gap: 10px;
-  }
-
-  .search {
-    order: 2;
-    flex: 1;
-    width: auto;
-    min-width: 140px;
-  }
-
-  .icons {
-    font-size: 13px;
-  }
-
-  .banner {
-    padding: 35px 15px;
-  }
-
-  .banner h2 {
-    font-size: 24px;
-  }
-
-  .section-title {
-    margin: 20px 15px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 0 15px 30px;
-  }
-
-  .card-img {
-    height: 200px;
-  }
-
-  .detail {
-    padding: 20px 15px;
-    gap: 20px;
-  }
-
-  .bag,
-  .order-row,
-  .bag-total {
-    padding-left: 15px;
-    padding-right: 15px;
-  }
-}/* ---------- Step 13: sizes ---------- */
-
-.size-title {
-  margin-top: 20px;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.sizes {
+.price-row {
   display: flex;
-  gap: 10px;
-  margin-top: 10px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
 }
 
-.size-btn {
-  width: 50px;
-  height: 50px;
-  border: 1px solid #ccc;
-  border-radius: 50%;
-  background: white;
-  font-weight: bold;
-  cursor: pointer;
+.current-price {
+  font-weight: 700;
+  color: var(--myntra-dark);
 }
 
-.size-btn:hover {
-  border-color: #ff3f6c;
+.mrp-price {
+  text-decoration: line-through;
+  color: #94969f;
+  font-size: 0.8rem;
 }
 
-.size-btn.active {
-  border-color: #ff3f6c;
-  color: #ff3f6c;
-  background: #fff0f4;
+.discount-tag {
+  color: #ff905a;
+  font-weight: 700;
+  font-size: 0.78rem;
 }
 
-.size-error {
-  color: #ff3f6c;
-  min-height: 20px;
+.quick-add-btn {
+  width: 100%;
+  background-color: var(--myntra-pink);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 8px 0;
+  border-radius: 4px;
   margin-top: 8px;
-  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.quick-add-btn:hover {
+  background-color: var(--myntra-pink-hover);
+}
+
+/* Feature Banners */
+.hero-banner-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 100%);
+  border: 1px solid #ffd1dc;
+}
+
+.feature-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--myntra-border);
+  border-radius: 6px;
+}
+
+.feature-badge i {
+  font-size: 1.8rem;
+  color: var(--myntra-pink);
+}
+
+/* Size Selector Buttons */
+.size-choice-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d4d5d9;
+  background: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--myntra-dark);
+  transition: all 0.2s ease;
+}
+
+.size-choice-btn:hover, .size-choice-btn.active {
+  border-color: var(--myntra-pink);
+  color: var(--myntra-pink);
+  background: #fff0f5;
+}
+
+/* Footer Styling */
+.myntra-footer {
+  background-color: #fafbfc;
+  border-top: 1px solid var(--myntra-border);
+  font-size: 0.85rem;
+  color: var(--myntra-grey);
+}
+
+.footer-title {
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--myntra-dark);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 6px;
+}
+
+.footer-links a {
+  color: var(--myntra-grey);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--myntra-pink);
 }

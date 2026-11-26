@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist - Myntra</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm border-bottom">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand brand-logo d-flex align-items-center" href="index.html">
+        <i class="bi bi-bag-heart-fill me-2 fs-3"></i>MYNTRA
+      </a>
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <a href="index.html" class="btn btn-outline-dark btn-sm fw-bold"><i class="bi bi-arrow-left me-1"></i> Continue Shopping</a>
+        <a href="bag.html" class="nav-action-btn">
+          <i class="bi bi-bag"></i>
+          <span>Bag</span>
+          <span class="badge-myntra" id="bagCountBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Wishlist Content -->
+  <main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-bold mb-0">MY WISHLIST <span class="text-muted fs-6" id="wishlistTitleCount"></span></h4>
+    </div>
+
+    <div class="row g-3 g-md-4" id="wishlistGrid">
+      <!-- Injected by JS -->
+    </div>
+  </main>
+
+  <!-- Bootstrap Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="cartToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg" role="alert">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success fs-5"></i>
+          <span id="toastMessage">Done</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function renderWishlistPage() {
+      const wishIds = getWishlist();
+      const grid = document.getElementById("wishlistGrid");
+      const titleCount = document.getElementById("wishlistTitleCount");
+
+      if (titleCount) titleCount.textContent = `(${wishIds.length} items)`;
+
+      if (wishIds.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-heart text-muted display-3 mb-3"></i>
+            <h4 class="fw-bold">Your Wishlist is Empty</h4>
+            <p class="text-muted">Explore our latest fashion collections and add items you love to your wishlist.</p>
+            <a href="index.html" class="btn btn-danger fw-bold px-4 py-2 text-uppercase" style="background-color: var(--myntra-pink); border-color: var(--myntra-pink);">Start Shopping</a>
+          </div>
+        `;
+        return;
+      }
+
+      const items = PRODUCTS_DATA.filter((p) => wishIds.includes(p.id));
+
+      grid.innerHTML = items
+        .map((product) => {
+          const discount = calcDiscount(product.originalPrice, product.price);
+          return `
+            <div class="col-6 col-md-4 col-lg-3">
+              <div class="product-card h-100 shadow-sm border">
+                <div class="product-img-wrapper">
+                  <a href="product.html?id=${product.id}">
+                    <img src="${product.image}" alt="${product.name}" />
+                  </a>
+                  <button class="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle shadow-sm" onclick="removeFromWishlist('${product.id}')" title="Remove">
+                    <i class="bi bi-x-lg text-dark"></i>
+                  </button>
+                </div>
+                <div class="p-3">
+                  <h6 class="brand-name">${product.brand}</h6>
+                  <p class="product-title">${product.name}</p>
+                  <div class="price-row mb-2">
+                    <span class="current-price">Rs. ${product.price}</span>
+                    <span class="mrp-price">Rs. ${product.originalPrice}</span>
+                    <span class="discount-tag">(${discount}% OFF)</span>
+                  </div>
+                  <button class="btn btn-outline-danger w-100 fw-bold btn-sm text-uppercase" onclick="moveItemToBag('${product.id}')" style="border-color: var(--myntra-pink); color: var(--myntra-pink);">
+                    <i class="bi bi-bag-plus me-1"></i> Move to Bag
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function removeFromWishlist(id) {
+      let wish = getWishlist().filter((itemId) => itemId !== id);
+      saveWishlist(wish);
+      showToast("Item removed from Wishlist");
+      renderWishlistPage();
+    }
+
+    function moveItemToBag(id) {
+      const product = PRODUCTS_DATA.find((p) => p.id === id);
+      if (!product) return;
+
+      const bag = getBag();
+      const itemKey = `${product.id}|M`;
+      const existing = bag.find((i) => i.key === itemKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({
+          key: itemKey,
+          id: product.id,
+          brand: product.brand,
+          name: product.name,
+          price: product.price,
+          originalPrice: product.originalPrice,
+          image: product.image,
+          size: "M",
+          qty: 1,
+        });
+      }
+
+      saveBag(bag);
+      removeFromWishlist(id);
+      showToast(`${product.brand} moved to Bag!`);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateBadges();
+      renderWishlistPage();
+    });
+  </script>
+</body>
+</html>

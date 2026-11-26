@@ -3,41 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Myntra Clone</title>
+  <title>Myntra Online Shopping - Fashion, Clothes & Shoes</title>
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Custom Myntra Styles -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="navbar">
-    <h1 class="logo">MYNTRA</h1>
-    <ul class="menu">
-  <li data-category="">All</li>
-  <li data-category="Men">Men</li>
-  <li data-category="Women">Women</li>
-  <li data-category="Kids">Kids</li>
-</ul>
-    <input id="search-box" class="search" type="text" placeholder="Search for products" />
-    <div class="icons">
-  <a href="wishlist.html">Wishlist</a>
-  &nbsp;|&nbsp;
-  <a href="orders.html">Orders</a>
-  &nbsp;|&nbsp;
-  <a href="bag.html">Bag (<span id="bag-count">0</span>)</a>
-  &nbsp;|&nbsp;
-  <a href="login.html" id="auth-link">Login</a>
-</div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg sticky-top shadow-sm border-bottom">
+    <div class="container-fluid px-lg-5">
+      <!-- Logo -->
+      <a class="navbar-brand brand-logo d-flex align-items-center" href="index.html">
+        <i class="bi bi-bag-heart-fill me-2 fs-3"></i>MYNTRA
+      </a>
+
+      <!-- Mobile Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links & Search -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom category-nav" href="#catalog" data-category="Men">MEN</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom category-nav" href="#catalog" data-category="Women">WOMEN</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom category-nav" href="#catalog" data-category="Kids">KIDS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom category-nav" href="#catalog" data-category="Footwear">FOOTWEAR</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#sale">DEALS</a>
+          </li>
+        </ul>
+
+        <!-- Search Bar -->
+        <div class="search-container me-lg-4 my-2 my-lg-0">
+          <div class="input-group">
+            <span class="input-group-text bg-light border-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="searchInput" class="form-control search-input bg-light border-0 py-2" placeholder="Search for products, brands and more..." />
+          </div>
+        </div>
+
+        <!-- Action Icons -->
+        <div class="d-flex align-items-center gap-2">
+          <a href="login.html" class="nav-action-btn">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+          </a>
+          <a href="wishlist.html" class="nav-action-btn">
+            <i class="bi bi-heart"></i>
+            <span>Wishlist</span>
+            <span class="badge-myntra" id="wishlistCountBadge">0</span>
+          </a>
+          <a href="bag.html" class="nav-action-btn">
+            <i class="bi bi-bag"></i>
+            <span>Bag</span>
+            <span class="badge-myntra" id="bagCountBadge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
   </nav>
 
-  <section class="banner">
-    <h2>END OF SEASON SALE</h2>
-    <p>Up to 60% off on top brands</p>
+  <!-- ================= HERO CAROUSEL ================= -->
+  <section id="sale" class="container-fluid px-lg-5 mt-3">
+    <div id="heroCarousel" class="carousel slide rounded-3 overflow-hidden shadow-sm" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active" data-bs-interval="4000">
+          <div class="p-5 text-center text-white" style="background: linear-gradient(135deg, #ff3f6c 0%, #ff6b8b 100%); min-height: 240px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <span class="badge bg-white text-danger px-3 py-2 fw-bold text-uppercase mb-2">Grand Festive Carnival</span>
+            <h1 class="display-5 fw-bold">FLAT 50% - 80% OFF</h1>
+            <p class="lead mb-3">On Nike, Puma, Levi's, Zara & Top Global Brands</p>
+            <a href="#catalog" class="btn btn-dark fw-bold px-4 py-2 text-uppercase">Shop The Deals</a>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-item" data-bs-interval="4000">
+          <div class="p-5 text-center text-white" style="background: linear-gradient(135deg, #1f2438 0%, #2e3856 100%); min-height: 240px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase mb-2">New Season Drop</span>
+            <h1 class="display-5 fw-bold">Trending Ethnic & Western Wear</h1>
+            <p class="lead mb-3">Fresh Kurtas, Anarkalis & Chic Dresses starting at Rs. 699</p>
+            <a href="#catalog" class="btn btn-light fw-bold px-4 py-2 text-uppercase">Explore Collection</a>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-item" data-bs-interval="4000">
+          <div class="p-5 text-center text-white" style="background: linear-gradient(135deg, #ff7a18 0%, #af002d 100%); min-height: 240px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <span class="badge bg-white text-dark px-3 py-2 fw-bold text-uppercase mb-2">Sneaker Hub 2026</span>
+            <h1 class="display-5 fw-bold">Run in Style & Comfort</h1>
+            <p class="lead mb-3">Air Zoom Sneakers, Clogs & Running Footwear up to 60% OFF</p>
+            <a href="#catalog" class="btn btn-warning fw-bold px-4 py-2 text-uppercase">Grab Footwear</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
   </section>
 
-  <h2 class="section-title">Trending Products</h2>
-  <div id="product-grid" class="grid"></div>
-    <script src="config.js"></script>
-  <script src="products-data.js"></script>
-  <script src="cart.js"></script>
-  <script src="auth.js"></script>
-  <script src="script.js"></script>
+  <!-- ================= VALUE PROPOSITION STRIP ================= -->
+  <section class="container-fluid px-lg-5 my-4">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="feature-badge">
+          <i class="bi bi-patch-check-fill text-danger"></i>
+          <div>
+            <h6 class="mb-0 fw-bold">100% Genuine Products</h6>
+            <small class="text-muted">Direct from certified global brand partners</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-badge">
+          <i class="bi bi-arrow-repeat text-danger"></i>
+          <div>
+            <h6 class="mb-0 fw-bold">14-Day Easy Return</h6>
+            <small class="text-muted">Instant pickup and hassle-free refunds</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-badge">
+          <i class="bi bi-truck text-danger"></i>
+          <div>
+            <h6 class="mb-0 fw-bold">Free & Express Delivery</h6>
+            <small class="text-muted">Contactless doorstep delivery in 48 hours</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT CATALOG ================= -->
+  <main id="catalog" class="container-fluid px-lg-5 my-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+      <div>
+        <h4 class="fw-bold mb-1">TRENDING FASHION DEALS</h4>
+        <p class="text-muted small mb-0" id="resultsCount">Showing 24 hand-picked products</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="d-flex flex-wrap gap-2 mt-2 mt-md-0" id="filterPills">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="Men">Men</button>
+        <button class="filter-btn" data-filter="Women">Women</button>
+        <button class="filter-btn" data-filter="Kids">Kids</button>
+        <button class="filter-btn" data-filter="Footwear">Footwear</button>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-3 g-md-4" id="productsGrid">
+      <!-- 24 Bootstrap Product Cards will be injected by JavaScript -->
+    </div>
+  </main>
+
+  <!-- ================= QUICK SIZE SELECTION MODAL ================= -->
+  <div class="modal fade" id="sizeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="modalProductTitle">Select Size</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex gap-3 mb-3">
+            <img id="modalProductImg" src="" alt="" style="width: 75px; height: 95px; object-fit: cover; border-radius: 4px;" />
+            <div>
+              <h6 class="fw-bold mb-1" id="modalProductBrand"></h6>
+              <p class="text-muted small mb-2" id="modalProductName"></p>
+              <h5 class="fw-bold text-danger mb-0" id="modalProductPrice"></h5>
+            </div>
+          </div>
+
+          <p class="fw-bold small text-muted mb-2 text-uppercase">Available Sizes</p>
+          <div class="d-flex gap-2 mb-3" id="modalSizesContainer">
+            <button class="size-choice-btn active" data-size="S">S</button>
+            <button class="size-choice-btn" data-size="M">M</button>
+            <button class="size-choice-btn" data-size="L">L</button>
+            <button class="size-choice-btn" data-size="XL">XL</button>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-outline-secondary w-100 fw-bold" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger w-100 fw-bold text-uppercase" id="confirmAddToCartBtn" style="background-color: var(--myntra-pink); border-color: var(--myntra-pink);">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BOOTSTRAP TOAST (SUCCESS ALERT) ================= -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="cartToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success fs-5"></i>
+          <span id="toastMessage">Item added to your Shopping Bag!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="myntra-footer py-5 mt-5">
+    <div class="container-fluid px-lg-5">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <p class="footer-title">ONLINE SHOPPING</p>
+          <ul class="footer-links">
+            <li><a href="#catalog">Men's Fashion</a></li>
+            <li><a href="#catalog">Women's Ethnic & Western</a></li>
+            <li><a href="#catalog">Kids Clothing</a></li>
+            <li><a href="#catalog">Footwear & Sneakers</a></li>
+            <li><a href="#sale">Gift Cards & Deals</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="footer-title">CUSTOMER POLICIES</p>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ & Help Center</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Track Orders</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <p class="footer-title">EXPERIENCE MYNTRA APP</p>
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2"><i class="bi bi-google-play"></i> Google Play</button>
+            <button class="btn btn-outline-dark btn-sm d-flex align-items-center gap-2"><i class="bi bi-apple"></i> App Store</button>
+          </div>
+          <p class="footer-title mt-4">KEEP IN TOUCH</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="#" class="text-secondary"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-secondary"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-secondary"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-secondary"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="d-flex gap-3 mb-3">
+            <i class="bi bi-patch-check text-danger fs-1"></i>
+            <div>
+              <p class="fw-bold mb-1 text-dark">100% ORIGINAL guarantee</p>
+              <small class="text-muted">for all products at myntra.com</small>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <i class="bi bi-arrow-counterclockwise text-danger fs-1"></i>
+            <div>
+              <p class="fw-bold mb-1 text-dark">Return within 14days</p>
+              <small class="text-muted">of receiving your order</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 text-muted" />
+      <div class="text-center text-muted small">
+        © 2026 www.myntra.com. All rights reserved. Built with HTML5, CSS3, and Bootstrap 5.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Standalone Bootstrap Catalog & Interactive Logic -->
+  <script src="app.js"></script>
 </body>
 </html>
