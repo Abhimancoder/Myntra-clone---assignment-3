@@ -7,22 +7,27 @@ function discountPercent(product) {
   return Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
 }
 
-async function loadProducts(category = "", search = "") {
-  const params = new URLSearchParams();
-  if (category) params.append("category", category);
-  if (search) params.append("search", search);
+function filterLocalProducts(category = "", search = "") {
+  if (typeof DEFAULT_PRODUCTS === "undefined") return [];
+  return DEFAULT_PRODUCTS.filter((product) => {
+    const matchCategory = !category || product.category.toLowerCase() === category.toLowerCase();
+    const matchSearch =
+      !search ||
+      product.name.toLowerCase().includes(search.toLowerCase()) ||
+      product.brand.toLowerCase().includes(search.toLowerCase());
+    return matchCategory && matchSearch;
+  });
+}
 
-  const response = await fetch(API_URL + "/api/products?" + params);
-  productList = await response.json();
-
+function renderProducts(items) {
   grid.innerHTML = "";
 
-  if (productList.length === 0) {
+  if (!items || items.length === 0) {
     grid.innerHTML = "<p>No products found.</p>";
     return;
   }
 
-  productList.forEach((product) => {
+  items.forEach((product) => {
     const wished = isWished(product._id);
     const off = discountPercent(product);
 
@@ -30,7 +35,7 @@ async function loadProducts(category = "", search = "") {
       <a class="card-link" href="product.html?id=${product._id}">
         <div class="card">
           <div class="card-img">
-            <img src="${product.image}" alt="${product.name}" />
+            <img src="${product.image}" alt="${product.name}" loading="lazy" />
             <button class="heart ${wished ? "active" : ""}" data-id="${product._id}">${wished ? "♥" : "♡"}</button>
           </div>
           <div class="card-info">
@@ -47,6 +52,48 @@ async function loadProducts(category = "", search = "") {
   });
 }
 
+async function loadProducts(category = "", search = "") {
+  let loaded = false;
+
+  // Optimistic preview from local data to guarantee instant rendering
+  const localItems = filterLocalProducts(category, search);
+  if (localItems.length > 0) {
+    productList = localItems;
+    renderProducts(productList);
+    loaded = true;
+  }
+
+  // Attempt to fetch fresh data from backend API
+  try {
+    const params = new URLSearchParams();
+    if (category) params.append("category", category);
+    if (search) params.append("search", search);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000);
+
+    const response = await fetch(API_URL + "/api/products?" + params, {
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data) && data.length > 0) {
+        productList = data;
+        renderProducts(productList);
+        loaded = true;
+      }
+    }
+  } catch (err) {
+    console.log("Using cached/local products catalog:", err.message);
+  }
+
+  if (!loaded) {
+    renderProducts(filterLocalProducts(category, search));
+  }
+}
+
 grid.addEventListener("click", (e) => {
   const btn = e.target.closest(".heart");
   if (!btn) return;
@@ -54,7 +101,7 @@ grid.addEventListener("click", (e) => {
   e.preventDefault();
   e.stopPropagation();
 
-  const product = productList.find((p) => p._id === btn.dataset.id);
+  const product = productList.find((p) => String(p._id) === String(btn.dataset.id));
   if (!product) return;
 
   toggleWishlist(product);

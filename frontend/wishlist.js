@@ -39,7 +39,7 @@ function moveToBag(id) {
   const product = getWishlist().find((p) => p._id === id);
   if (!product) return;
 
-  addToCart(product);
+  addToCart(product, "M");
   toggleWishlist(product);
   renderWishlist();
 }
